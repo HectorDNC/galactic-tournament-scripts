@@ -30,7 +30,6 @@ CREATE TABLE IF NOT EXISTS `species` (
   PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */,
   UNIQUE KEY `uq_species_name` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin AUTO_INCREMENT=60001;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Table structure for table `battles`
@@ -50,7 +49,6 @@ CREATE TABLE IF NOT EXISTS `battles` (
   CONSTRAINT `fk_opponent` FOREIGN KEY (`fighter_right_id`) REFERENCES `species` (`id`),
   CONSTRAINT `fk_winner` FOREIGN KEY (`winner_id`) REFERENCES `species` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin AUTO_INCREMENT=60001;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Table structure for table `battles_statistics`
@@ -66,7 +64,6 @@ CREATE TABLE IF NOT EXISTS `battles_statistics` (
   UNIQUE KEY `uq_statistics_species` (`species_id`),
   CONSTRAINT `fk_statistics_species` FOREIGN KEY (`species_id`) REFERENCES `species` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin AUTO_INCREMENT=60001;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping routines for database 'galactic_tournament'
